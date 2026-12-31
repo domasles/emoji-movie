@@ -1,4 +1,4 @@
-import type { ThemeMode } from '../types/game';
+import type { ThemeMode } from '../../types/game';
 
 interface GameHeaderProps {
   title: string;

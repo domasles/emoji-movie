@@ -1,12 +1,14 @@
 import { useEffect, useState } from 'react';
-import type { AppSettings, LocaleCode, MovieItem, ThemeMode } from '../types/game';
-import { getAvailableLocales, getTranslations } from '../config/translations';
+import type { AppSettings, LocaleCode, MovieItem, ThemeMode } from '../../types/game';
+import { getAvailableLocales, getTranslations } from '../../config/translations';
+import { Button } from '../ui/Button';
+import { SurfaceCard } from '../ui/SurfaceCard';
 import { GameHeader } from './GameHeader';
 import { MovieCard } from './MovieCard';
 import { PromptCard } from './PromptCard';
 import { ActionButton } from './ActionButton';
-import { GameOverlay } from './GameOverlay';
-import { SettingsOverlay } from './SettingsOverlay';
+import { GameOverlay } from '../overlays/GameStatusOverlay';
+import { SettingsOverlay } from '../overlays/SettingsOverlay';
 
 type GamePhase = 'start' | 'playing' | 'ended';
 
@@ -83,19 +85,15 @@ export function EmojiMovieGame({ items, settings }: EmojiMovieGameProps) {
 
   return (
     <main className="relative min-h-screen w-full flex items-center justify-center p-4 sm:p-8 lg:p-10">
-      {/* Persistent top-right settings button */}
-      <button
-        type="button"
+      <Button
+        theme={theme}
+        variant="secondary"
         onClick={() => setIsSettingsOpen(true)}
         aria-label={t.settingsTitle}
-        className={`fixed top-4 right-4 sm:top-6 sm:right-6 z-40 inline-flex items-center gap-2 rounded-full border px-3.5 py-2 text-xs sm:text-sm font-medium transition-colors duration-200 cursor-pointer focus:outline-none focus-visible:ring-2 ${
-          isDark
-            ? 'bg-[#181816] border-[#2C2C28] text-[#F4F4F0] hover:bg-[#22221F] focus-visible:ring-[#F4F4F0]'
-            : 'bg-white border-[#E2E2DC] text-[#141413] hover:bg-[#EAEAE4] focus-visible:ring-[#141413]'
-        }`}
+        className="fixed top-4 right-4 sm:top-6 sm:right-6 z-40 rounded-full px-3.5 py-2 text-xs sm:text-sm"
       >
         <span>{t.settingsButton}</span>
-      </button>
+      </Button>
 
       <div className="w-full max-w-2xl lg:max-w-4xl flex flex-col gap-3 sm:gap-4">
         <GameHeader
@@ -113,12 +111,9 @@ export function EmojiMovieGame({ items, settings }: EmojiMovieGameProps) {
           theme={theme}
         />
 
-        <section
-          className={`w-full rounded-2xl border p-2.5 sm:p-3 flex flex-col sm:flex-row gap-2.5 sm:gap-3 items-stretch transition-colors duration-300 ${
-            isDark
-              ? 'bg-[#181816] border-[#2C2C28]'
-              : 'bg-white border-[#E2E2DC]'
-          }`}
+        <SurfaceCard
+          theme={theme}
+          className="w-full rounded-3xl p-2.5 sm:p-3 flex flex-col sm:flex-row gap-2.5 sm:gap-3 items-stretch"
         >
           <PromptCard
             emojis={currentItem.emojis}
@@ -134,7 +129,7 @@ export function EmojiMovieGame({ items, settings }: EmojiMovieGameProps) {
             t={t}
             onClick={handleAction}
           />
-        </section>
+        </SurfaceCard>
       </div>
 
       {/* Single solid backdrop that stays opaque between Start and End screens */}
@@ -163,7 +158,6 @@ export function EmojiMovieGame({ items, settings }: EmojiMovieGameProps) {
         />
       </div>
 
-      {/* Settings modal */}
       <SettingsOverlay
         isOpen={isSettingsOpen}
         theme={theme}

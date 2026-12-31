@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import type { ThemeMode } from '../types/game';
+import type { ThemeMode } from '../../types/game';
+import { SurfaceCard } from '../ui/SurfaceCard';
 
 interface PromptCardProps {
   emojis: string;
@@ -45,12 +46,10 @@ export function PromptCard({
   }, [isRevealed, title, year]);
 
   return (
-    <div
-      className={`flex-1 min-w-0 rounded-xl border px-5 py-4 sm:px-7 sm:py-5 flex flex-col justify-center text-center transition-all duration-300 ease-out ${
-        isDark
-          ? 'bg-[#22221F] border-[#30302B]'
-          : 'bg-[#F8F8F6] border-[#EAEAE4]'
-      }`}
+    <SurfaceCard
+      theme={theme}
+      variant="inset"
+      className="flex-1 min-w-0 px-5 py-4 sm:px-7 sm:py-5 flex flex-col justify-center text-center transition-all duration-300 ease-out"
     >
       {/* Emojis row */}
       <div
@@ -98,6 +97,6 @@ export function PromptCard({
           </div>
         </div>
       </div>
-    </div>
+    </SurfaceCard>
   );
 }

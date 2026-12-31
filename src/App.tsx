@@ -1,4 +1,4 @@
-import { EmojiMovieGame } from './components/EmojiMovieGame';
+import { EmojiMovieGame } from './components/game/EmojiMovieGame';
 import { APP_SETTINGS } from './config/appSettings';
 import { MOVIES } from './config/movies';
 

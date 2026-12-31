@@ -1,4 +1,5 @@
-import type { ThemeMode } from '../types/game';
+import type { ThemeMode } from '../../types/game';
+import { SurfaceCard } from '../ui/SurfaceCard';
 
 interface MovieCardProps {
   imageUrl: string;
@@ -7,16 +8,18 @@ interface MovieCardProps {
   theme: ThemeMode;
 }
 
-export function MovieCard({ imageUrl, title, isRevealed, theme }: MovieCardProps) {
+export function MovieCard({
+  imageUrl,
+  title,
+  isRevealed,
+  theme,
+}: MovieCardProps) {
   const isDark = theme === 'dark';
 
   return (
-    <section
-      className={`relative w-full aspect-[16/10] rounded-2xl border overflow-hidden flex items-center justify-center transition-colors duration-300 ${
-        isDark
-          ? 'bg-[#181816] border-[#2C2C28]'
-          : 'bg-white border-[#E2E2DC]'
-      }`}
+    <SurfaceCard
+      theme={theme}
+      className="relative w-full aspect-[16/10] overflow-hidden flex items-center justify-center"
     >
       {/* Unrevealed state */}
       <div
@@ -42,6 +45,6 @@ export function MovieCard({ imageUrl, title, isRevealed, theme }: MovieCardProps
           isRevealed ? 'opacity-100' : 'opacity-0'
         }`}
       />
-    </section>
+    </SurfaceCard>
   );
 }
