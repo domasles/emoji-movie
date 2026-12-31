@@ -3,7 +3,7 @@ export type LocaleCode = string;
 
 export interface MovieItem {
   id: string;
-  title: string;
+  title: Record<LocaleCode, string>;
   emojis: string;
   imageUrl: string;
   year?: number;

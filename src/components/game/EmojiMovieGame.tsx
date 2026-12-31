@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import type { AppSettings, LocaleCode, MovieItem, ThemeMode } from '../../types/game';
+import { getLocalizedMovieTitle } from '../../config/movies';
 import { getAvailableLocales, getTranslations } from '../../config/translations';
 import { Button } from '../ui/Button';
 import { SurfaceCard } from '../ui/SurfaceCard';
@@ -63,6 +64,11 @@ export function EmojiMovieGame({ items, settings }: EmojiMovieGameProps) {
   const isRevealed = stage % 2 === 1;
   const isLastItem = currentIndex === items.length - 1;
   const currentItem = items[currentIndex];
+  const currentTitle = getLocalizedMovieTitle(
+    currentItem.title,
+    locale,
+    settings.fallbackLocale
+  );
   const isOverlayOpen = phase !== 'playing';
 
   const handleStart = () => {
@@ -106,18 +112,18 @@ export function EmojiMovieGame({ items, settings }: EmojiMovieGameProps) {
         <MovieCard
           key={currentItem.id}
           imageUrl={currentItem.imageUrl}
-          title={currentItem.title}
+          title={currentTitle}
           isRevealed={isRevealed}
           theme={theme}
         />
 
         <SurfaceCard
           theme={theme}
-          className="w-full rounded-3xl p-2.5 sm:p-3 flex flex-col sm:flex-row gap-2.5 sm:gap-3 items-stretch"
+          className="w-full p-2.5 sm:p-3 flex flex-col sm:flex-row gap-2.5 sm:gap-3 items-stretch"
         >
           <PromptCard
             emojis={currentItem.emojis}
-            title={currentItem.title}
+            title={currentTitle}
             year={currentItem.year}
             isRevealed={isRevealed}
             theme={theme}
