@@ -7,6 +7,7 @@ export interface MovieItem {
   emojis: string;
   imageUrl: string;
   year?: number;
+  hint?: Record<LocaleCode, string>;
 }
 
 export interface OverlayScreenConfig {
@@ -20,6 +21,8 @@ export interface AppTranslations {
   revealButton: string;
   nextButton: string;
   restartButton: string;
+  hintButton: string;
+  hintTitle: string;
   settingsButton: string;
   settingsTitle: string;
   languageLabel: string;

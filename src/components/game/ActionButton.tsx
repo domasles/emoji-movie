@@ -5,7 +5,7 @@ interface ActionButtonProps {
   isRevealed: boolean;
   isLastItem: boolean;
   theme: ThemeMode;
-  t: AppTranslations;
+  translations: AppTranslations;
   onClick: () => void;
 }
 
@@ -13,7 +13,7 @@ export function ActionButton({
   isRevealed,
   isLastItem,
   theme,
-  t,
+  translations: translations,
   onClick,
 }: ActionButtonProps) {
   return (
@@ -24,12 +24,12 @@ export function ActionButton({
       className="sm:w-44 lg:w-48 min-h-[60px] shrink-0 px-6 text-sm sm:text-base"
     >
       {!isRevealed ? (
-        <span>{t.revealButton}</span>
+        <span>{translations.revealButton}</span>
       ) : isLastItem ? (
-        <span>{t.restartButton}</span>
+        <span>{translations.restartButton}</span>
       ) : (
         <>
-          <span>{t.nextButton}</span>
+          <span>{translations.nextButton}</span>
           <span aria-hidden="true">→</span>
         </>
       )}

@@ -9,7 +9,7 @@ import { Switch } from '../ui/Switch';
 interface SettingsOverlayProps {
   isOpen: boolean;
   theme: ThemeMode;
-  t: AppTranslations;
+  translations: AppTranslations;
   locale: LocaleCode;
   locales: string[];
   onChangeLocale: (nextLocale: LocaleCode) => void;
@@ -20,7 +20,7 @@ interface SettingsOverlayProps {
 export function SettingsOverlay({
   isOpen,
   theme,
-  t,
+  translations: translations,
   locale,
   locales,
   onChangeLocale,
@@ -45,11 +45,11 @@ export function SettingsOverlay({
         <div
           role="dialog"
           aria-modal="true"
-          aria-label={t.settingsTitle}
+          aria-label={translations.settingsTitle}
           className="flex flex-col gap-6"
         >
           <h2 className="text-xl sm:text-2xl font-bold tracking-tight">
-            {t.settingsTitle}
+            {translations.settingsTitle}
           </h2>
 
           <div className="flex flex-col gap-4">
@@ -61,7 +61,7 @@ export function SettingsOverlay({
                     isDark ? 'text-[#D4D4CE]' : 'text-[#2B2B28]'
                   }`}
                 >
-                  {t.languageLabel}
+                  {translations.languageLabel}
                 </label>
 
                 <Select
@@ -80,7 +80,7 @@ export function SettingsOverlay({
                   isDark ? 'text-[#D4D4CE]' : 'text-[#2B2B28]'
                 }`}
               >
-                {t.themeLabel}
+                {translations.themeLabel}
               </span>
 
               <Switch
@@ -88,8 +88,8 @@ export function SettingsOverlay({
                 checked={isDark}
                 onChange={onToggleTheme}
                 theme={theme}
-                ariaLabel={t.toggleThemeAriaLabel}
-                label={isDark ? t.themeDarkLabel : t.themeLightLabel}
+                ariaLabel={translations.toggleThemeAriaLabel}
+                label={isDark ? translations.themeDarkLabel : translations.themeLightLabel}
               />
             </div>
           </div>
@@ -100,7 +100,7 @@ export function SettingsOverlay({
             onClick={onClose}
             className="w-full min-h-[48px] px-6 text-sm sm:text-base"
           >
-            {t.closeButton}
+            {translations.closeButton}
           </Button>
         </div>
       </SurfaceCard>

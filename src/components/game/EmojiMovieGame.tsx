@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react';
 import type { AppSettings, LocaleCode, MovieItem, ThemeMode } from '../../types/game';
-import { getLocalizedMovieTitle } from '../../config/movies';
+import { getLocalizedHint, getLocalizedMovieTitle } from '../../config/movies';
 import { getAvailableLocales, getTranslations } from '../../config/translations';
 import { Button } from '../ui/Button';
+import { ModalOverlay } from '../ui/ModalOverlay';
 import { SurfaceCard } from '../ui/SurfaceCard';
 import { GameHeader } from './GameHeader';
 import { MovieCard } from './MovieCard';
@@ -25,14 +26,15 @@ export function EmojiMovieGame({ items, settings }: EmojiMovieGameProps) {
   const [theme, setTheme] = useState<ThemeMode>(settings.defaultTheme);
   const [locale, setLocale] = useState<LocaleCode>(settings.locale);
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
+  const [isHintOpen, setIsHintOpen] = useState(false);
 
   const locales = getAvailableLocales();
-  const t = getTranslations(locale, settings.fallbackLocale);
+  const translations = getTranslations(locale, settings.fallbackLocale);
 
   useEffect(() => {
     document.documentElement.lang = locale;
-    document.title = t.gameTitle;
-  }, [locale, t.gameTitle]);
+    document.title = translations.gameTitle;
+  }, [locale, translations.gameTitle]);
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
@@ -54,7 +56,7 @@ export function EmojiMovieGame({ items, settings }: EmojiMovieGameProps) {
     return (
       <main className="min-h-screen flex items-center justify-center p-6">
         <p className={`text-sm ${isDark ? 'text-[#8E8E87]' : 'text-[#73736E]'}`}>
-          {t.emptyItemsMessage}
+          {translations.emptyItemsMessage}
         </p>
       </main>
     );
@@ -69,14 +71,21 @@ export function EmojiMovieGame({ items, settings }: EmojiMovieGameProps) {
     locale,
     settings.fallbackLocale
   );
+  const currentHint = getLocalizedHint(
+    currentItem.hint,
+    locale,
+    settings.fallbackLocale
+  );
   const isOverlayOpen = phase !== 'playing';
 
   const handleStart = () => {
+    setIsHintOpen(false);
     setStage(0);
     setPhase('playing');
   };
 
   const handleAction = () => {
+    setIsHintOpen(false);
     if (stage < totalStages - 1) {
       setStage((prev) => prev + 1);
     } else {
@@ -85,6 +94,7 @@ export function EmojiMovieGame({ items, settings }: EmojiMovieGameProps) {
   };
 
   const handleRestart = () => {
+    setIsHintOpen(false);
     setStage(0);
     setPhase('start');
   };
@@ -95,18 +105,21 @@ export function EmojiMovieGame({ items, settings }: EmojiMovieGameProps) {
         theme={theme}
         variant="secondary"
         onClick={() => setIsSettingsOpen(true)}
-        aria-label={t.settingsTitle}
+        aria-label={translations.settingsTitle}
         className="fixed top-4 right-4 sm:top-6 sm:right-6 z-40 rounded-full px-3.5 py-2 text-xs sm:text-sm"
       >
-        <span>{t.settingsButton}</span>
+        <span>{translations.settingsButton}</span>
       </Button>
 
       <div className="w-full max-w-2xl lg:max-w-4xl flex flex-col gap-3 sm:gap-4">
         <GameHeader
-          title={t.gameTitle}
+          title={translations.gameTitle}
           currentIndex={currentIndex}
           total={items.length}
           theme={theme}
+          translations={translations}
+          hasHint={Boolean(currentHint)}
+          onOpenHint={() => setIsHintOpen(true)}
         />
 
         <MovieCard
@@ -132,7 +145,7 @@ export function EmojiMovieGame({ items, settings }: EmojiMovieGameProps) {
             isRevealed={isRevealed}
             isLastItem={isLastItem}
             theme={theme}
-            t={t}
+            translations={translations}
             onClick={handleAction}
           />
         </SurfaceCard>
@@ -146,28 +159,60 @@ export function EmojiMovieGame({ items, settings }: EmojiMovieGameProps) {
         } ${isOverlayOpen ? 'opacity-100' : 'opacity-0 pointer-events-none'}`}
       >
         <GameOverlay
-          title={t.startScreen.title}
-          subheadline={t.startScreen.subheadline}
-          buttonText={t.startScreen.buttonText}
+          title={translations.startScreen.title}
+          subheadline={translations.startScreen.subheadline}
+          buttonText={translations.startScreen.buttonText}
           isVisible={phase === 'start'}
           theme={theme}
           onAction={handleStart}
         />
 
         <GameOverlay
-          title={t.endScreen.title}
-          subheadline={t.endScreen.subheadline}
-          buttonText={t.endScreen.buttonText}
+          title={translations.endScreen.title}
+          subheadline={translations.endScreen.subheadline}
+          buttonText={translations.endScreen.buttonText}
           isVisible={phase === 'ended'}
           theme={theme}
           onAction={handleRestart}
         />
       </div>
 
+      <ModalOverlay
+        isOpen={isHintOpen && Boolean(currentHint)}
+        theme={theme}
+        onClose={() => setIsHintOpen(false)}
+      >
+        <SurfaceCard
+          theme={theme}
+          className={`w-full max-w-md p-6 sm:p-8 flex flex-col gap-5 ${
+            isDark ? 'text-[#F4F4F0]' : 'text-[#141413]'
+          }`}
+        >
+          <h2 className="text-xl sm:text-2xl font-bold tracking-tight">
+            {translations.hintTitle}
+          </h2>
+          <p
+            className={`text-sm sm:text-base leading-relaxed ${
+              isDark ? 'text-[#D4D4CE]' : 'text-[#2B2B28]'
+            }`}
+          >
+            {currentHint}
+          </p>
+          <Button
+            theme={theme}
+            variant="primary"
+            onClick={() => setIsHintOpen(false)}
+            className="w-full min-h-[48px] px-6 text-sm sm:text-base"
+          >
+            {translations.closeButton}
+          </Button>
+        </SurfaceCard>
+      </ModalOverlay>
+
       <SettingsOverlay
         isOpen={isSettingsOpen}
         theme={theme}
-        t={t}
+        translations={translations}
         locale={locale}
         locales={locales}
         onChangeLocale={setLocale}

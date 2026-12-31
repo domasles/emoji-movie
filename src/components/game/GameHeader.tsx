@@ -1,10 +1,14 @@
-import type { ThemeMode } from '../../types/game';
+import type { AppTranslations, ThemeMode } from '../../types/game';
+import { Button } from '../ui/Button';
 
 interface GameHeaderProps {
   title: string;
   currentIndex: number;
   total: number;
   theme: ThemeMode;
+  translations: AppTranslations;
+  hasHint: boolean;
+  onOpenHint: () => void;
 }
 
 export function GameHeader({
@@ -12,6 +16,9 @@ export function GameHeader({
   currentIndex,
   total,
   theme,
+  translations: translations,
+  hasHint,
+  onOpenHint,
 }: GameHeaderProps) {
   const isDark = theme === 'dark';
 
@@ -25,13 +32,26 @@ export function GameHeader({
         {title}
       </h1>
 
-      <span
-        className={`font-mono text-xs sm:text-sm tabular-nums shrink-0 ${
-          isDark ? 'text-[#8E8E87]' : 'text-[#73736E]'
-        }`}
-      >
-        {String(currentIndex + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}
-      </span>
+      <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+        {hasHint && (
+          <Button
+            theme={theme}
+            variant="secondary"
+            onClick={onOpenHint}
+            className="rounded-full px-3 py-1 text-xs"
+          >
+            {translations.hintButton}
+          </Button>
+        )}
+
+        <span
+          className={`font-mono text-xs sm:text-sm tabular-nums ${
+            isDark ? 'text-[#8E8E87]' : 'text-[#73736E]'
+          }`}
+        >
+          {String(currentIndex + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}
+        </span>
+      </div>
     </header>
   );
 }
