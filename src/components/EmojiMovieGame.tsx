@@ -6,6 +6,7 @@ import { MovieCard } from './MovieCard';
 import { PromptCard } from './PromptCard';
 import { ActionButton } from './ActionButton';
 import { GameOverlay } from './GameOverlay';
+import { SettingsOverlay } from './SettingsOverlay';
 
 type GamePhase = 'start' | 'playing' | 'ended';
 
@@ -20,6 +21,7 @@ export function EmojiMovieGame({ items, settings }: EmojiMovieGameProps) {
   const [stage, setStage] = useState(0);
   const [theme, setTheme] = useState<ThemeMode>(settings.defaultTheme);
   const [locale, setLocale] = useState<LocaleCode>(settings.locale);
+  const [isSettingsOpen, setIsSettingsOpen] = useState(false);
 
   const locales = getAvailableLocales();
   const t = getTranslations(locale, settings.fallbackLocale);
@@ -81,17 +83,26 @@ export function EmojiMovieGame({ items, settings }: EmojiMovieGameProps) {
 
   return (
     <main className="relative min-h-screen w-full flex items-center justify-center p-4 sm:p-8 lg:p-10">
+      {/* Persistent top-right settings button */}
+      <button
+        type="button"
+        onClick={() => setIsSettingsOpen(true)}
+        aria-label={t.settingsTitle}
+        className={`fixed top-4 right-4 sm:top-6 sm:right-6 z-40 inline-flex items-center gap-2 rounded-full border px-3.5 py-2 text-xs sm:text-sm font-medium transition-colors duration-200 cursor-pointer focus:outline-none focus-visible:ring-2 ${
+          isDark
+            ? 'bg-[#181816] border-[#2C2C28] text-[#F4F4F0] hover:bg-[#22221F] focus-visible:ring-[#F4F4F0]'
+            : 'bg-white border-[#E2E2DC] text-[#141413] hover:bg-[#EAEAE4] focus-visible:ring-[#141413]'
+        }`}
+      >
+        <span>{t.settingsButton}</span>
+      </button>
+
       <div className="w-full max-w-2xl lg:max-w-4xl flex flex-col gap-3 sm:gap-4">
         <GameHeader
           title={t.gameTitle}
           currentIndex={currentIndex}
           total={items.length}
           theme={theme}
-          t={t}
-          locale={locale}
-          locales={locales}
-          onChangeLocale={setLocale}
-          onToggleTheme={handleToggleTheme}
         />
 
         <MovieCard
@@ -129,7 +140,7 @@ export function EmojiMovieGame({ items, settings }: EmojiMovieGameProps) {
       {/* Single solid backdrop that stays opaque between Start and End screens */}
       <div
         aria-hidden={!isOverlayOpen}
-        className={`fixed inset-0 z-50 grid place-items-center p-4 sm:p-8 transition-all duration-300 ease-out ${
+        className={`fixed inset-0 z-30 grid place-items-center p-4 sm:p-8 transition-all duration-300 ease-out ${
           isDark ? 'bg-[#0F0F0E]' : 'bg-[#F4F4F0]'
         } ${isOverlayOpen ? 'opacity-100' : 'opacity-0 pointer-events-none'}`}
       >
@@ -151,6 +162,18 @@ export function EmojiMovieGame({ items, settings }: EmojiMovieGameProps) {
           onAction={handleRestart}
         />
       </div>
+
+      {/* Settings modal */}
+      <SettingsOverlay
+        isOpen={isSettingsOpen}
+        theme={theme}
+        t={t}
+        locale={locale}
+        locales={locales}
+        onChangeLocale={setLocale}
+        onToggleTheme={handleToggleTheme}
+        onClose={() => setIsSettingsOpen(false)}
+      />
     </main>
   );
 }

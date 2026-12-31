@@ -20,6 +20,11 @@ export interface AppTranslations {
   revealButton: string;
   nextButton: string;
   restartButton: string;
+  settingsButton: string;
+  settingsTitle: string;
+  languageLabel: string;
+  themeLabel: string;
+  closeButton: string;
   toggleThemeAriaLabel: string;
   themeLightLabel: string;
   themeDarkLabel: string;
